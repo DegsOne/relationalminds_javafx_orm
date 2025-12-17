@@ -1,47 +1,35 @@
 package relationalminds.vista;
 
-import relationalminds.servicio.DatosJPA;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
-import javax.swing.*;
-import java.awt.*;
+public class VentanaPrincipal {
 
-public class VentanaPrincipal extends JFrame {
+    public void mostrar(Stage stage) {
+        Label titulo = new Label("Online Store - Menú Principal");
 
-    private DatosJPA datos;
+        Button btnClientes  = new Button("Gestión de Clientes");
+        Button btnArticulos = new Button("Gestión de Artículos");
+        Button btnPedidos   = new Button("Gestión de Pedidos");
+        Button btnSalir     = new Button("Salir");
 
-    public VentanaPrincipal() {
-        super("Relational Minds - ORM");
-        this.datos = new DatosJPA();
+        btnClientes.setOnAction(e -> new VentanaClientes().mostrar());
+        btnArticulos.setOnAction(e -> new VentanaArticulos().mostrar());
+        btnPedidos.setOnAction(e -> new VentanaPedidos().mostrar());
+        btnSalir.setOnAction(e -> stage.close());
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(500, 400);
-        setLocationRelativeTo(null);
+        VBox root = new VBox(12, titulo, btnClientes, btnArticulos, btnPedidos, btnSalir);
+        root.setPadding(new Insets(20));
+        root.setAlignment(Pos.CENTER);
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(4, 1, 20, 20));
-
-        JButton btnClientes = new JButton("Gestión de Clientes");
-        JButton btnArticulos = new JButton("Gestión de Artículos");
-        JButton btnPedidos = new JButton("Gestión de Pedidos");
-        JButton btnSalir = new JButton("Salir");
-
-        panel.add(btnClientes);
-        panel.add(btnArticulos);
-        panel.add(btnPedidos);
-        panel.add(btnSalir);
-
-        add(panel);
-
-        // Eventos
-        btnClientes.addActionListener(e ->
-                new VentanaClientes(this, datos).setVisible(true));
-
-        btnArticulos.addActionListener(e ->
-                new VentanaArticulos(this, datos).setVisible(true));
-
-        btnPedidos.addActionListener(e ->
-                new VentanaPedidos(this, datos).setVisible(true));
-
-        btnSalir.addActionListener(e -> System.exit(0));
+        Scene scene = new Scene(root, 420, 320);
+        stage.setTitle("Relational Minds - Online Store");
+        stage.setScene(scene);
+        stage.show();
     }
 }
